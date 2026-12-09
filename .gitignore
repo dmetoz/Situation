@@ -1,0 +1,16 @@
+# Données personnelles : JAMAIS dans Git
+data/
+*.db
+*.sqlite
+*.csv
+*.ofx
+*.qfx
+*.pdf
+*.xlsx
+!tests/fixtures/*.csv
+!tests/fixtures/*.ofx
+.env
+__pycache__/
+*.pyc
+.venv/
+.streamlit/secrets.toml

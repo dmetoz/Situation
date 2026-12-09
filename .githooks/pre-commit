@@ -1,0 +1,6 @@
+#!/bin/sh
+# Bloque tout fichier susceptible de contenir des données bancaires réelles.
+bad=$(git diff --cached --name-only --diff-filter=AM | grep -Ei '\.(csv|ofx|qfx|pdf|xlsx|db|sqlite)$|^data/' | grep -v '^tests/fixtures/')
+if [ -n "$bad" ]; then
+  echo "REFUS : fichiers potentiellement confidentiels :"; echo "$bad"; exit 1
+fi
