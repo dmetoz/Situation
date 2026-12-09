@@ -1,0 +1,25 @@
+[Unit]
+Description=Situation financiere (Streamlit)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=situation
+Group=situation
+WorkingDirectory=/opt/situation
+EnvironmentFile=/etc/situation.env
+Environment=HOME=/opt/situation/data
+# Écoute uniquement en local : l'accès passe par Tailscale (HTTPS, réseau privé).
+ExecStart=/opt/situation/.venv/bin/streamlit run app.py --server.address=127.0.0.1 --server.port=8501
+Restart=on-failure
+RestartSec=5
+MemoryMax=600M
+# Durcissement
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/situation/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
