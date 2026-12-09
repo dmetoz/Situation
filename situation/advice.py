@@ -70,8 +70,8 @@ def diagnose(accounts: pd.DataFrame, sheet: dict, monthly_spend: float, monthly_
                     "constat": f"{share('courant', 'epargne'):.0%} de tes actifs sont sur des comptes/livrets "
                                f"(Livret A {PARAMS['taux_livret_a']} % vs inflation {PARAMS['inflation']} %).",
                     "principe": "etf_monde"})
-    if share("pea", "cto", "assurance_vie", "per") > 0 and "pea" not in alloc.index:
-        out.append({"niveau": "important", "constat": "Investissements en bourse sans PEA : enveloppe fiscale non exploitée.",
+    if share("cto") > 0 and "pea" not in alloc.index:
+        out.append({"niveau": "important", "constat": "Actions détenues sur CTO sans PEA : enveloppe fiscale non exploitée.",
                     "principe": "etf_monde"})
     if "per" not in alloc.index:
         out.append({"niveau": "à étudier", "constat": "Pas de PER : à évaluer selon ta TMI (activité libérale).",
