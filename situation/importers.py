@@ -99,4 +99,7 @@ def read_statement(filename: str, data: bytes) -> pd.DataFrame:
         return read_ofx(data)
     if ext in ("csv", "txt"):
         return read_csv(data)
-    raise ValueError(f"Format non géré : .{ext} (PDF prévu dans une étape suivante)")
+    if ext == "pdf":
+        from .pdf_import import parse_pdf
+        return parse_pdf(data)[0]
+    raise ValueError(f"Format non géré : .{ext}")

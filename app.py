@@ -136,13 +136,15 @@ with t_import:
                                  pd.Timestamp.today().strftime("%Y-%m-%d"), rate or None, mp or None, holder)
             st.success("Compte enregistré")
             st.rerun()
-    st.subheader("Importer des relevés (CSV / OFX)")
+    st.subheader("Importer des relevés (PDF / CSV / OFX)")
     st.caption("Les fichiers sont lus en mémoire et stockés uniquement dans la base chiffrée. Rien n'est envoyé à l'extérieur.")
     if acc.empty:
         st.info("Crée d'abord un compte.")
     else:
         target = st.selectbox("Compte", acc.name.tolist())
-        files = st.file_uploader("Relevés", type=["csv", "ofx", "qfx", "txt"], accept_multiple_files=True)
+        st.caption("PDF : Société Générale et Boursorama reconnus, lecture générique pour les autres banques. "
+                   "Vérifie le nombre d'opérations importées : si un PDF est mal lu, l'export CSV/OFX reste le plus fiable.")
+        files = st.file_uploader("Relevés", type=["csv", "ofx", "qfx", "txt", "pdf"], accept_multiple_files=True)
         if files and st.button("Importer"):
             aid = int(acc.loc[acc.name == target, "id"].iat[0])
             for f in files:
