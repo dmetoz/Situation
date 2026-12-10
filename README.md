@@ -19,6 +19,9 @@ python scripts/demo_data.py demo      # base 100 % fictive, clé "demo" (optionn
 streamlit run app.py
 ```
 
+## Mac (double-clic)
+`packaging/macos/build_app.sh` produit `dist/Situation-mac.zip`. Mode d'emploi : [docs/INSTALL_MAC.md](docs/INSTALL_MAC.md).
+
 ## Raspberry Pi (recommandé pour un usage perso)
 Guide pas à pas : [docs/INSTALL_PI.md](docs/INSTALL_PI.md) (installation native, Tailscale, sauvegarde vers NAS).
 
