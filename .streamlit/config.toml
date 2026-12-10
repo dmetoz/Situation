@@ -1,0 +1,13 @@
+# Réglages sobres pour petit serveur (Raspberry Pi 3, 1 Go de RAM)
+[server]
+headless = true
+fileWatcherType = "none"
+runOnSave = false
+maxUploadSize = 50
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[runner]
+fastReruns = true

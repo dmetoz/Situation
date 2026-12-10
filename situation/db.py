@@ -1,12 +1,14 @@
 """Stockage local chiffré (SQLCipher). La clé n'est jamais écrite sur disque."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pandas as pd
 import sqlcipher3
 
-DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "situation.db"
+# SITUATION_DATA_DIR : dossier de la base (ex. ~/Library/Application Support/Situation/data sur Mac).
+DEFAULT_PATH = Path(os.environ.get("SITUATION_DATA_DIR") or Path(__file__).resolve().parent.parent / "data") / "situation.db"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS accounts (

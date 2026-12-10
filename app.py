@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import signal
 
 import pandas as pd
 import plotly.express as px
@@ -53,6 +54,9 @@ with st.sidebar:
     if st.button("Verrouiller"):
         st.session_state.clear()
         st.rerun()
+    if os.environ.get("SITUATION_DESKTOP") and st.button("Arrêter l'application"):
+        st.info("Application arrêtée. Tu peux fermer cet onglet.")
+        os.kill(os.getpid(), signal.SIGTERM)
     st.caption("Analyse informative, pas un conseil en investissement réglementé (CIF/AMF).")
 
 acc_f = acc[acc.holder.isin(holders)]

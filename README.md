@@ -19,7 +19,13 @@ python scripts/demo_data.py demo      # base 100 % fictive, clé "demo" (optionn
 streamlit run app.py
 ```
 
-## Déployer sur un serveur privé (VPS, NAS…)
+## Mac (double-clic)
+`packaging/macos/build_app.sh` produit `dist/Situation-mac.zip`. Mode d'emploi : [docs/INSTALL_MAC.md](docs/INSTALL_MAC.md).
+
+## Raspberry Pi (recommandé pour un usage perso)
+Guide pas à pas : [docs/INSTALL_PI.md](docs/INSTALL_PI.md) (installation native, Tailscale, sauvegarde vers NAS).
+
+## Déployer sur un serveur privé avec Docker (VPS…)
 ```bash
 cp .env.example .env                  # DOMAIN + APP_PASSWORD_HASH
 python -m situation.auth 'mot-de-passe'   # → coller le hash dans .env

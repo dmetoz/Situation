@@ -1,0 +1,6 @@
+[Unit]
+Description=Sauvegarde de la base Situation vers le NAS
+
+[Service]
+Type=oneshot
+ExecStart=/opt/situation/deploy/pi/backup-nas.sh

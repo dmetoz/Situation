@@ -1,5 +1,5 @@
 streamlit>=1.40
 pandas>=2.2
 plotly>=5.24
-sqlcipher3-binary>=0.6
+sqlcipher3>=0.6.5         # roues précompilées x86_64, ARM64 (Raspberry Pi), macOS
 pdfplumber>=0.11
